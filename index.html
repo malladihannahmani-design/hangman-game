@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangman</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <section id="login-screen" class="screen">
+    <form id="login-form" class="panel login-panel">
+      <p class="eyebrow">A LITTLE WORD MYSTERY</p>
+      <h1>Welcome to Hangman<span>.</span></h1>
+      <p>Enter a display name to start playing.</p>
+
+      <label for="player-name">Your name</label>
+      <input
+        id="player-name"
+        name="player-name"
+        type="text"
+        maxlength="20"
+        placeholder="Type your name"
+        required
+        autocomplete="nickname"
+      >
+
+      <button class="primary-button" type="submit">Enter the game</button>
+    </form>
+  </section>
+
+  <main id="game-screen" class="screen" hidden>
+    <section class="panel game-panel">
+      <header class="game-header">
+        <p id="player-greeting">Ready to play?</p>
+        <button id="logout-button" class="text-button" type="button">Change name</button>
+      </header>
+
+      <h1>Hangman<span>.</span></h1>
+      <p>Guess the hidden word before the timer runs out.</p>
+
+      <p>Wrong guesses: <span id="mistakes">0</span> / 6</p>
+      <p id="drawing-caption">A fresh start. You’ve got this.</p>
+
+      <svg viewBox="0 0 240 250" width="240" height="250"
+           role="img" aria-label="Hangman drawing">
+        <path d="M25 225h190M65 225V25h110v25M65 65h35"
+              fill="none" stroke="#777" stroke-width="4"
+              stroke-linecap="round" stroke-linejoin="round" />
+        <circle class="person-part" cx="145" cy="72" r="19" />
+        <path class="person-part" d="M145 91v57" />
+        <path class="person-part" d="m145 108-27 24" />
+        <path class="person-part" d="m145 108 27 24" />
+        <path class="person-part" d="m145 148-25 35" />
+        <path class="person-part" d="m145 148 25 35" />
+      </svg>
+
+      <h2 id="word"></h2>
+      <p>Category: <span id="category">—</span></p>
+
+      <section class="extras" aria-label="Game controls">
+        <div class="timer-box">
+          <span class="control-label">TIME</span>
+          <span id="timer">45</span>
+          <div class="timer-track">
+            <div id="timer-bar"></div>
+          </div>
+        </div>
+
+        <button id="music-button" type="button" aria-pressed="false">
+          ♫ Play music
+        </button>
+      </section>
+
+      <div id="keyboard" aria-label="Choose a letter"></div>
+      <p id="remaining">26 letters left</p>
+      <p id="status" role="status" aria-live="polite">
+        Guess a letter to start the timer.
+      </p>
+
+      <button id="new-game" class="primary-button" type="button">New word</button>
+    </section>
+  </main>
+</body>
+</html>

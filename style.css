@@ -1,0 +1,261 @@
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 14px;
+  color: #f4f0e8;
+  font-family: Arial, sans-serif;
+  background: #121a2b;
+  transition: background 0.6s ease;
+}
+
+body[data-scene="weather"] {
+  background: linear-gradient(140deg, #16365d, #557d9b 55%, #d6a96b);
+}
+
+body[data-scene="places"] {
+  background: linear-gradient(140deg, #312b54, #655477 55%, #d39b83);
+}
+
+body[data-scene="food"] {
+  background: linear-gradient(140deg, #68432f, #b87843 55%, #e1c17c);
+}
+
+body[data-scene="animals"] {
+  background: linear-gradient(140deg, #123e3b, #28705a 55%, #a2a75c);
+}
+
+body[data-scene="adventure"] {
+  background: linear-gradient(140deg, #352a53, #80536b 55%, #df9c58);
+}
+
+body[data-scene="guide"] {
+  background: linear-gradient(140deg, #173c3b, #34715e 55%, #b0a263);
+}
+
+.screen {
+  min-height: calc(100vh - 48px);
+  display: grid;
+  place-items: center;
+}
+
+.panel {
+  width: min(100%, 600px);
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #ffffff35;
+  border-radius: 18px;
+  background: #151c2beF;
+  box-shadow: 0 18px 60px #05081066;
+}
+
+h1 {
+  margin: 8px 0;
+  color: #f3bd69;
+}
+
+h1 span {
+  color: #ff8585;
+}
+
+.eyebrow,
+.control-label {
+  color: #f3bd69;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.login-panel {
+  width: min(100%, 410px);
+  padding: 38px;
+}
+
+.login-panel label {
+  display: block;
+  margin: 22px 0 8px;
+  text-align: left;
+  color: #d6deea;
+  font-size: 13px;
+}
+
+.login-panel input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #53627a;
+  border-radius: 8px;
+  background: #222c3e;
+  color: white;
+  font-size: 16px;
+}
+
+.login-panel input:focus {
+  outline: 2px solid #f3bd69;
+  outline-offset: 2px;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #f3bd69;
+  cursor: pointer;
+}
+
+.person-part {
+  display: none;
+  fill: none;
+  stroke: #ff7272;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg {
+  display: block;
+  width: 210px;
+  height: 210px;
+  margin: 8px auto;
+}
+
+svg path:first-child {
+  stroke: #a8b6c8;
+}
+
+#word {
+  min-height: 40px;
+  margin: 20px 0;
+  color: #fff;
+  font-size: 28px;
+  letter-spacing: 8px;
+}
+
+.extras {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.timer-box {
+  width: 145px;
+  text-align: left;
+}
+
+#timer {
+  margin-left: 8px;
+  color: #f3bd69;
+  font-size: 23px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-track {
+  height: 6px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #384356;
+}
+
+#timer-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #f3bd69;
+  transition: width 1s linear, background 0.3s;
+}
+
+#timer-bar.low-time {
+  background: #ff7272;
+}
+
+#keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 20px 0;
+}
+
+#keyboard button,
+#music-button {
+  padding: 10px;
+  border: 1px solid #53627a;
+  border-radius: 8px;
+  background: #283347;
+  color: #f4f0e8;
+  cursor: pointer;
+}
+
+#keyboard button {
+  min-width: 38px;
+}
+
+#keyboard button:hover:not(:disabled),
+#music-button:hover {
+  border-color: #f3bd69;
+  background: #3b4b65;
+}
+
+#keyboard button:disabled {
+  color: #768195;
+  background: #222a38;
+  cursor: default;
+}
+
+.primary-button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #f3bd69;
+  color: #171b24;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #ffcf82;
+}
+
+#status,
+#remaining,
+#drawing-caption {
+  color: #c1cad7;
+}
+
+#status.win {
+  color: #8ee0ad;
+}
+
+#status.lose {
+  color: #ff9292;
+}
+
+@media (max-width: 450px) {
+  .panel {
+    padding: 22px 14px;
+  }
+
+  .extras {
+    gap: 12px;
+  }
+
+  #keyboard {
+    gap: 5px;
+  }
+
+  #keyboard button {
+    min-width: 34px;
+    padding: 8px;
+  }
+}
